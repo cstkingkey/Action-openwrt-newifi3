@@ -23,6 +23,10 @@ on:
 
 jobs:
   build:
+    # 显式授予被调用工作流所需的写入权限
+    permissions:
+      contents: write
+      actions: write
     # 直接调用主仓库的公共工作流
     uses: cstkingkey/Actions-OpenWrt/.github/workflows/build-openwrt.yml@main
     with:
