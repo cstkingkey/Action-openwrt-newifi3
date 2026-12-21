@@ -20,6 +20,8 @@ on:
       - main
     paths:
       - 'open_newifi3.config'
+  repository_dispatch:
+    types: [Source Code Update] # 必须与子仓库的 event-type 一字不差
 
 jobs:
   build:
