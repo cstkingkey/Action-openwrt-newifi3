@@ -37,16 +37,18 @@ jobs:
       ssh: ${{ github.event.inputs.ssh || 'false' }}
       clean: ${{ github.event.inputs.clean || 'false' }}
       new: ${{ github.event.inputs.new || 'false' }}
-  
-  cleanup:
-    needs: build
-    if: always()
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - name: Delete workflow runs
-        uses: Mattraks/delete-workflow-runs@main
-        with:
-          retain_days: 1
-          keep_minimum_runs: 3
+      
+  # 调用工作流无法添加step，需要单独的任务。
+  # 无需单独Delete workflow runs，主流程中的删除任务可以发挥作用
+  #cleanup:
+  #  needs: build
+  #  if: always()
+  #  runs-on: ubuntu-latest
+  #  permissions:
+  #    actions: write
+  #  steps:
+  #    - name: Delete workflow runs
+  #      uses: Mattraks/delete-workflow-runs@main
+  #      with:
+  #        retain_days: 1
+  #        keep_minimum_runs: 3
